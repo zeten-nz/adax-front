@@ -50,7 +50,9 @@ export default async function Verify({ params, searchParams }: Props) {
     if (!doc) {
       result = { kind: 'notfound' }
     } else {
-      // Tekshirishlar sonini oshiramiz (qalbaki raqamlar ko'p tekshirilsa, admin ko'radi)
+      // Tekshirishlar sonini oshiramiz (qalbaki raqamlar ko'p tekshirilsa, admin ko'radi).
+      // Bu faqat ma'lumot uchun hisoblagich: xavfsizlik qarorlari unga bog'liq emas.
+      // Raqamlarni terib chiqish (enumeration) nginx'dagi limit_req bilan cheklanadi (deploy/nginx.conf).
       await payload.update({
         collection: 'serials',
         id: doc.id,

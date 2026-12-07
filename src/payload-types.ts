@@ -251,7 +251,7 @@ export interface Car {
   createdAt: string;
 }
 /**
- * Har bir sotilgan mahsulotning seriya raqami. QR kod: https://adax.uz/uz/tekshirish?s=SERIYA
+ * Har bir sotilgan mahsulotning seriya raqami. QR kod: https://adax.uz/uz/tekshirish?s=SERIYA. Muhim: raqamlar ketma-ket bo'lmasin (masalan ADAX-7KQ2-91XM), aks holda qalbakichi haqiqiy raqamni taxmin qilishi mumkin. "Tekshirishlar soni" faqat ma'lumot uchun: uni har kim oshira oladi.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "serials".

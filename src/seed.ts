@@ -271,8 +271,9 @@ for (const c of sampleCars) {
   })
 }
 
-// ---------- Test seriya raqamlari (ishga tushirishdan oldin o'chiring) ----------
-const tests = [
+// ---------- Test seriya raqamlari: faqat SEED_TEST_SERIALS=1 bo'lsa (productionda yaratilmaydi) ----------
+// Aks holda "ADAX-TEST-0001" kabi taxmin qilinadigan raqam haqiqiy serverda "asl mahsulot" deb ko'rinardi.
+const tests = process.env.SEED_TEST_SERIALS !== '1' ? [] : [
   { serial: 'ADAX-TEST-0001', product: 'octron-pro-mp48-obd', status: 'active' as const },
   { serial: 'ADAX-TEST-0002', product: 'uztronic-obd', status: 'blocked' as const },
 ]
