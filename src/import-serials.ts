@@ -31,15 +31,20 @@ if (!product) {
   process.exit(1)
 }
 
-const codes = [
-  ...new Set(
-    fs
-      .readFileSync(file, 'utf8')
-      .split(/\r?\n/)
-      .map((l) => l.split(/[,;\t]/)[0].replace(/"/g, '').trim().toUpperCase())
-      .filter((c) => /^[A-Z0-9-]{6,64}$/.test(c)),
-  ),
-]
+// Kod formati: kamida 8 belgi, harf VA raqam aralash (sarlavha qatori "CODE"/"SERIAL" kabi so'zlar o'tmaydi)
+const VALID = /^(?=.*\d)(?=.*[A-Z])[A-Z0-9-]{8,64}$/
+const rows = fs
+  .readFileSync(file, 'utf8')
+  .split(/\r?\n/)
+  .map((l) => l.split(/[,;\t]/)[0].replace(/"/g, '').trim().toUpperCase())
+  .filter(Boolean)
+const bad = rows.filter((c) => !VALID.test(c))
+if (bad.length > 1 || (bad.length === 1 && rows[0] !== bad[0])) {
+  // Bitta sarlavha qatoridan boshqa noto'g'ri qator bo'lsa, hech narsa yuklamaymiz
+  console.error(`Noto'g'ri qatorlar (${bad.length}):`, bad.slice(0, 10))
+  process.exit(1)
+}
+const codes = [...new Set(rows.filter((c) => VALID.test(c)))]
 
 // Bazadagi mavjud kodlar
 const existing = new Set<string>()
