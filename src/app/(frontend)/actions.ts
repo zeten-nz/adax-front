@@ -11,6 +11,13 @@ export type LeadState = {
 }
 
 const TYPES = ['install', 'dealer', 'price', 'contact'] as const
+
+// Hamkorlik formasidagi 'Siz kimsiz?' tanlovi (admin va Telegram uchun matn)
+const PARTNER_TYPES: Record<string, string> = {
+  servis: 'Servis / ustanovkachi',
+  dokon: "Ehtiyot qism do'koni",
+  ulgurji: 'Ulgurji / viloyat dileri',
+}
 type LeadType = (typeof TYPES)[number]
 
 const str = (fd: FormData, key: string, max: number) =>
@@ -36,6 +43,7 @@ export async function submitLead(_prev: LeadState, fd: FormData): Promise<LeadSt
     company: str(fd, 'company', 200),
     car: str(fd, 'car', 200),
     message: str(fd, 'message', 2000),
+    partnerType: str(fd, 'partnerType', 20),
   }
 
   if (!TYPES.includes(type)) return { status: 'error', values }
@@ -57,7 +65,10 @@ export async function submitLead(_prev: LeadState, fd: FormData): Promise<LeadSt
         region: REGIONS.some((r) => r.value === region) ? region : undefined,
         company: values.company || undefined,
         car: values.car || undefined,
-        message: values.message || undefined,
+        message:
+          [PARTNER_TYPES[values.partnerType] && `Hamkor turi: ${PARTNER_TYPES[values.partnerType]}`, values.message]
+            .filter(Boolean)
+            .join('\n') || undefined,
         product: Number.isInteger(productRaw) && productRaw > 0 ? productRaw : undefined,
         locale,
       },

@@ -14,11 +14,16 @@ type Props = {
   fields?: Array<'region' | 'company' | 'car' | 'message'>
   defaultCar?: string
   compact?: boolean
+  /** Formaga id (masalan xaritadan viloyatni tanlash uchun) */
+  id?: string
+  /** 'Siz kimsiz?' tanlovi (hamkorlik formasi) */
+  partnerTypes?: ReadonlyArray<{ value: string; label: string }>
+  partnerTypeLabel?: string
 }
 
 const initial: LeadState = { status: 'idle' }
 
-export function LeadForm({ t, locale, type, productId, fields = [], defaultCar, compact }: Props) {
+export function LeadForm({ t, locale, type, productId, fields = [], defaultCar, compact, id, partnerTypes, partnerTypeLabel }: Props) {
   const [state, action, pending] = useActionState(submitLead, initial)
 
   if (state.status === 'ok') {
@@ -39,12 +44,25 @@ export function LeadForm({ t, locale, type, productId, fields = [], defaultCar, 
         const fd = new FormData(e.currentTarget)
         startTransition(() => action(fd))
       }}
+      id={id}
       className={`lead-form ${compact ? 'lead-form--compact' : ''}`} noValidate>
       <input type="hidden" name="type" value={type} />
       <input type="hidden" name="locale" value={locale} />
       {productId && <input type="hidden" name="product" value={productId} />}
       {/* honeypot */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden />
+
+      {partnerTypes && partnerTypes.length > 0 && (
+        <fieldset className="chips">
+          <legend>{partnerTypeLabel}</legend>
+          {partnerTypes.map((p, i) => (
+            <label key={p.value} className="chip">
+              <input type="radio" name="partnerType" value={p.value} defaultChecked={i === 0} />
+              <span>{p.label}</span>
+            </label>
+          ))}
+        </fieldset>
+      )}
 
       <div className="lead-form__row">
         <label className="field">
