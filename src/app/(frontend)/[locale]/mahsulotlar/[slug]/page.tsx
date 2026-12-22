@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Icon } from '@/components/Icon'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
@@ -148,7 +149,7 @@ export default async function ProductPage({ params }: Props) {
                     return url ? (
                       <li key={d.id}>
                         <a href={url} target="_blank" rel="noopener noreferrer">
-                          📄 {d.title}
+                          <Icon name="file" size={18} className="docs__icon" /> {d.title}
                         </a>
                       </li>
                     ) : null

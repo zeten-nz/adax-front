@@ -583,9 +583,58 @@ p {
 }
 
 .path__icon {
-  font-size: 36px;
-  display: block;
-  margin-bottom: 16px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  transition: transform 0.3s ease;
+}
+
+.path--owner .path__icon {
+  color: #fff;
+  background: linear-gradient(135deg, var(--orange), var(--orange-600));
+  box-shadow: 0 10px 22px rgba(243, 112, 56, 0.3);
+}
+
+.path--partner .path__icon {
+  color: var(--orange);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.path:hover .path__icon {
+  transform: translateY(-3px) rotate(-4deg);
+}
+
+/* Katta xira ikonka burchakda (bezak) */
+.path__bg {
+  position: absolute;
+  right: -28px;
+  bottom: -36px;
+  opacity: 0.07;
+  stroke-width: 1.2;
+  pointer-events: none;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.path--owner .path__bg {
+  color: var(--orange-600);
+}
+
+.path--partner .path__bg {
+  color: #fff;
+  opacity: 0.06;
+}
+
+.path:hover .path__bg {
+  transform: translateX(-10px) scale(1.04);
+}
+
+.path > :not(.path__bg) {
+  position: relative;
 }
 
 .path h2 {
@@ -1422,7 +1471,9 @@ p {
 }
 
 .docs li a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
   font-weight: 600;
@@ -1430,6 +1481,11 @@ p {
 
 .docs li a:hover {
   color: var(--orange-600);
+}
+
+.docs__icon {
+  flex: none;
+  color: var(--orange);
 }
 
 /* ---------- Servis / kontaktlar / boshqa ---------- */

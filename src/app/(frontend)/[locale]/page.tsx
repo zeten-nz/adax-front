@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Icon } from '@/components/Icon'
 import { notFound } from 'next/navigation'
 import { Calculator } from '@/components/Calculator'
 import { CarSelector } from '@/components/CarSelector'
@@ -73,13 +74,19 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section className="section">
         <div className="container paths">
           <Link href={`/${locale}/tanlash`} className="path path--owner">
-            <span className="path__icon" aria-hidden>🚗</span>
+            <span className="path__icon">
+              <Icon name="car" size={30} />
+            </span>
+            <Icon name="car" className="path__bg" size={220} />
             <h2>{t.paths.ownerTitle}</h2>
             <p>{t.paths.ownerText}</p>
             <span className="path__cta">{t.paths.ownerCta} →</span>
           </Link>
           <Link href={`/${locale}/hamkorlik`} className="path path--partner">
-            <span className="path__icon" aria-hidden>🏭</span>
+            <span className="path__icon">
+              <Icon name="warehouse" size={30} />
+            </span>
+            <Icon name="warehouse" className="path__bg" size={220} />
             <h2>{t.paths.partnerTitle}</h2>
             <p>{t.paths.partnerText}</p>
             <span className="path__cta">{t.paths.partnerCta} →</span>
