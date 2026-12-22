@@ -2417,6 +2417,7 @@ html:not(.reveal-ready) .step__dot {
 
 .rmap__cell text {
   text-anchor: middle;
+  cursor: pointer;
   dominant-baseline: middle;
   font: 700 12px var(--font-body), sans-serif;
   fill: var(--navy);
@@ -2424,7 +2425,6 @@ html:not(.reveal-ready) .step__dot {
   stroke: rgba(255, 255, 255, 0.9);
   stroke-width: 3px;
   stroke-linejoin: round;
-  pointer-events: none;
 }
 
 .rmap__cell text.is-small {
@@ -3566,16 +3566,27 @@ a.ccard:hover {
 }
 
 @container (max-width: 560px) {
-  /* Tor ekranda xaritadagi yozuvlar o'rniga pastdagi tugmalar */
+  /* Tor ekranda: yozuvlar kattaroq (xarita kichrayadi), pastda tugmalar ham bor */
   .rmap__cell text {
-    display: none;
+    font-size: 23px;
+    stroke-width: 5px;
+  }
+
+  .rmap__cell text.is-small {
+    font-size: 15px;
+    stroke-width: 4px;
   }
 
   .rmap__chips {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 14px;
+    margin: 14px 0 18px;
+  }
+
+  /* Sirdaryo bilan ustma-ust tushmasin */
+  .rmap__cell[data-region="jizzax"] text {
+    transform: translate(-34px, -4px);
   }
 
   .rmap__legend {

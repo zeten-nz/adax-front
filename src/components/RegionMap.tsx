@@ -87,6 +87,7 @@ export function RegionMap({ locale, counts, formId, labels, centers, onMapLabel 
           return (
             <g
               key={r.value}
+              data-region={r.value}
               className={`rmap__cell ${n ? 'is-has' : 'is-empty'} ${active === r.value ? 'is-active' : ''}`}
               style={{ ['--i' as string]: i }}
               tabIndex={0}
