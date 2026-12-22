@@ -8,7 +8,9 @@ import { PriceTag, ProductCard } from '@/components/ProductCard'
 import { ProductGallery } from '@/components/ProductGallery'
 import { isLocale, type Locale } from '@/i18n/config'
 import { getDict } from '@/i18n/dict'
-import { getPayloadClient, mediaUrl } from '@/lib/payload'
+import { StickyBuy } from '@/components/StickyBuy'
+import { priceText } from '@/lib/data'
+import { getPayloadClient, getSettings, mediaUrl, telHref } from '@/lib/payload'
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
@@ -50,6 +52,7 @@ export default async function ProductPage({ params }: Props) {
     .filter((x): x is { full: string; alt: string } => Boolean(x.full))
 
   const payload = await getPayloadClient()
+  const settings = await getSettings(locale)
   const related = category
     ? await payload.find({
         collection: 'products',
@@ -66,6 +69,16 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <>
+      <StickyBuy
+        title={p.title}
+        price={priceText(p, locale)}
+        image={mediaUrl(p.images?.[0], 'thumb')}
+        cta={hasPrice ? t.form.installTitle : t.products.askPrice}
+        phone={settings.phone}
+        telHref={settings.phone ? telHref(settings.phone) : undefined}
+        hideWhen={['.product__price', '#narx', '.footer']}
+        formId="narx"
+      />
       <section className="section product">
         <div className="container">
           <nav className="crumbs">
