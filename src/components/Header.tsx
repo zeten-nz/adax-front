@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import type { Dict } from '@/i18n/dict'
 import type { Locale } from '@/i18n/config'
+import { Icon, type IconName } from '@/components/Icon'
 
 type Props = { locale: Locale; t: Dict; phone?: string | null; telHref?: string }
 
@@ -14,14 +15,26 @@ export function Header({ locale, t, phone, telHref }: Props) {
 
   useEffect(() => setOpen(false), [pathname])
 
-  const links = [
-    { href: `/${locale}/mahsulotlar`, label: t.nav.products },
-    { href: `/${locale}/tanlash`, label: t.nav.selector },
-    { href: `/${locale}/tekshirish`, label: t.nav.verify },
-    { href: `/${locale}/hamkorlik`, label: t.nav.partners },
-    { href: `/${locale}/servis`, label: t.nav.service },
-    { href: `/${locale}/biz-haqimizda`, label: t.nav.about },
-    { href: `/${locale}/kontaktlar`, label: t.nav.contacts },
+  // Menyu ochiq paytda orqadagi sahifa aylanmasin, Esc bilan yopilsin
+  useEffect(() => {
+    if (!open) return
+    document.documentElement.classList.add('nav-lock')
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.documentElement.classList.remove('nav-lock')
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  const links: { href: string; label: string; icon: IconName }[] = [
+    { href: `/${locale}/mahsulotlar`, label: t.nav.products, icon: 'package' },
+    { href: `/${locale}/tanlash`, label: t.nav.selector, icon: 'car' },
+    { href: `/${locale}/tekshirish`, label: t.nav.verify, icon: 'shield' },
+    { href: `/${locale}/hamkorlik`, label: t.nav.partners, icon: 'users' },
+    { href: `/${locale}/servis`, label: t.nav.service, icon: 'pin' },
+    { href: `/${locale}/biz-haqimizda`, label: t.nav.about, icon: 'flag' },
+    { href: `/${locale}/kontaktlar`, label: t.nav.contacts, icon: 'message' },
   ]
 
   const other: Locale = locale === 'uz' ? 'ru' : 'uz'
@@ -42,14 +55,22 @@ export function Header({ locale, t, phone, telHref }: Props) {
               href={l.href}
               className={`nav__link ${pathname.startsWith(l.href) ? 'is-active' : ''}`}
             >
+              <span className="nav__icon" aria-hidden="true">
+                <Icon name={l.icon} size={20} />
+              </span>
               {l.label}
             </Link>
           ))}
-          {phone && (
-            <a href={telHref} className="nav__phone-mobile">
-              {phone}
-            </a>
-          )}
+          <div className="nav__cta">
+            <Link href={`/${locale}/kontaktlar`} className="btn btn--primary">
+              {t.extra.footerWrite}
+            </Link>
+            {phone && (
+              <a href={telHref} className="btn btn--line">
+                <Icon name="phone" size={18} /> {phone}
+              </a>
+            )}
+          </div>
         </nav>
 
         <div className="header__actions">
