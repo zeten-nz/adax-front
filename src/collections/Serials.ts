@@ -13,7 +13,8 @@ export const Serials: CollectionConfig = {
     defaultColumns: ['serial', 'product', 'productionDate', 'status', 'checks'],
     group: 'Kafolat',
     description:
-      "Har bir sotilgan mahsulotning seriya raqami. QR kod: https://adax.uz/uz/tekshirish?s=SERIYA. " +
+      "Har bir sotilgan mahsulotning seriya raqami. QR kod: https://adax.uz/q/SERIYA (yoki /uz/tekshirish?s=SERIYA). " +
+      "Ko'p kodni birdaniga yuklash: npm run import:serials (README). " +
       "Muhim: raqamlar ketma-ket bo'lmasin (masalan ADAX-7KQ2-91XM), aks holda qalbakichi haqiqiy raqamni taxmin qilishi mumkin. " +
       "\"Tekshirishlar soni\" faqat ma'lumot uchun: uni har kim oshira oladi.",
   },

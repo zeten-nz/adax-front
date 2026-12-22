@@ -92,7 +92,7 @@ const uz = {
     title: 'Asl mahsulotni tekshirish',
     subtitle:
       "Mahsulot yoki kafolat taloni ustidagi seriya raqamini kiriting yoki QR kodni skanerlang.",
-    placeholder: 'Seriya raqami, masalan ADAX-000123',
+    placeholder: 'Seriya raqami (stiker yoki QR ostida)',
     button: 'Tekshirish',
     okTitle: 'Asl ADAX mahsuloti',
     okText: "Bu seriya raqami ishlab chiqaruvchi bazasida ro'yxatdan o'tgan.",
@@ -110,6 +110,14 @@ const uz = {
     notFoundText:
       "Raqamni to'g'ri kiritganingizni tekshiring. Topilmasa, mahsulot qalbaki bo'lishi mumkin: bizga xabar bering.",
     report: 'Xabar berish',
+    idleHint: 'Kodni kiriting: asl mahsulot jonlanadi',
+    scanning: 'Tekshirilmoqda…',
+    seal: 'ASL MAHSULOT · ADAX · ORIGINAL · ',
+    stampFake: 'QALBAKI',
+    stampFakeSub: 'FAKE',
+    stampBlocked: 'BLOKLANGAN',
+    stampBlockedSub: 'BLOCKED',
+    again: 'Boshqa kodni tekshirish',
   },
   partners: {
     title: "ADAX hamkori bo'ling",
@@ -265,7 +273,7 @@ const ru: Dict = {
   verify: {
     title: 'Проверка подлинности',
     subtitle: 'Введите серийный номер с изделия или гарантийного талона, либо отсканируйте QR-код.',
-    placeholder: 'Серийный номер, например ADAX-000123',
+    placeholder: 'Серийный номер (под наклейкой или QR)',
     button: 'Проверить',
     okTitle: 'Оригинальная продукция ADAX',
     okText: 'Этот серийный номер зарегистрирован в базе производителя.',
@@ -283,6 +291,14 @@ const ru: Dict = {
     notFoundText:
       'Проверьте правильность ввода. Если номер не найден, изделие может быть подделкой: сообщите нам.',
     report: 'Сообщить',
+    idleHint: 'Введите код: оригинал оживёт',
+    scanning: 'Проверяем…',
+    seal: 'ОРИГИНАЛ · ADAX · ORIGINAL · ',
+    stampFake: 'ПОДДЕЛКА',
+    stampFakeSub: 'FAKE',
+    stampBlocked: 'ЗАБЛОКИРОВАН',
+    stampBlockedSub: 'BLOCKED',
+    again: 'Проверить другой код',
   },
   partners: {
     title: 'Станьте партнёром ADAX',

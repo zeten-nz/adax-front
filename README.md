@@ -62,3 +62,16 @@ npm run build
 npm run start       # 3000-portda; nginx orqali adax.uz ga proksi qiling
 ```
 Jarayonni doimiy ushlab turish uchun `pm2` dan foydalaning. Zaxira nusxa uchun `site.db` fayli va `media/` papkasini muntazam nusxalang.
+
+## Seriya kodlarini yuklash
+
+Kodlar fayli (masalan `ADAX-AR-10-5000-codes.xlsx`) maxfiy: uni repoga qo'shmang.
+
+1. Excel'da faylni **CSV** qilib saqlang (birinchi ustun: kod).
+2. Serverga yuboring va yuklang:
+
+```bash
+SERIALS_FILE=/root/kodlar.csv PRODUCT_SLUG=adax-r10-cng-reduktor npm run import:serials
+```
+
+Bazada bor kodlar qayta qo'shilmaydi. QR havola: `https://adax.uz/q/KOD`.

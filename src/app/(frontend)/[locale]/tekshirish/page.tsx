@@ -3,7 +3,14 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { isLocale } from '@/i18n/config'
 import { getDict } from '@/i18n/dict'
-import { getPayloadClient } from '@/lib/payload'
+import { getPayloadClient, mediaUrl } from '@/lib/payload'
+import { VerifyStage } from '@/components/VerifyStage'
+
+// Fonidan ajratilgan (shaffof) mahsulot rasmlari: soya effekti shular bilan eng chiroyli chiqadi.
+const CUTOUTS: Record<string, string> = {
+  'adax-r10-cng-reduktor': '/verify/ar10.webp',
+}
+const DEFAULT_CUTOUT = CUTOUTS['adax-r10-cng-reduktor']
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -31,7 +38,7 @@ export default async function Verify({ params, searchParams }: Props) {
   const serial = raw.trim().toUpperCase().slice(0, 64)
 
   let result:
-    | { kind: 'ok'; product: string; productSlug?: string | null; produced?: string; months?: number; until?: Date }
+    | { kind: 'ok'; product: string; productSlug?: string | null; produced?: string; months?: number; until?: Date; image?: string | null; flat?: boolean }
     | { kind: 'blocked' }
     | { kind: 'notfound' }
     | null = null
@@ -41,7 +48,7 @@ export default async function Verify({ params, searchParams }: Props) {
     const found = await payload.find({
       collection: 'serials',
       locale,
-      depth: 1,
+      depth: 2,
       limit: 1,
       overrideAccess: true,
       where: { serial: { equals: serial } },
@@ -68,8 +75,13 @@ export default async function Verify({ params, searchParams }: Props) {
           until = new Date(doc.productionDate)
           until.setMonth(until.getMonth() + doc.warrantyMonths)
         }
+        const slug = product?.slug ?? ''
+        const cut = CUTOUTS[slug]
+        const firstImg = product?.images?.[0]
         result = {
           kind: 'ok',
+          image: cut ?? mediaUrl(typeof firstImg === 'object' ? firstImg : null, 'large') ?? DEFAULT_CUTOUT,
+          flat: !cut && !!firstImg,
           product: product?.title ?? '',
           productSlug: product?.slug,
           produced: doc.productionDate ?? undefined,
@@ -95,8 +107,23 @@ export default async function Verify({ params, searchParams }: Props) {
           <p>{t.verify.subtitle}</p>
         </div>
       </section>
-      <section className="section">
-        <div className="container verify">
+      <section className="section verify-section">
+        <div className="container verify verify--stage">
+          <VerifyStage
+            kind={
+              !result ? 'idle' : result.kind === 'ok' ? 'ok' : result.kind === 'blocked' ? 'blocked' : 'fake'
+            }
+            image={result?.kind === 'ok' && result.image ? result.image : DEFAULT_CUTOUT}
+            flat={result?.kind === 'ok' && result.flat}
+            alt={result?.kind === 'ok' ? result.product : 'ADAX'}
+            labels={{
+              idleHint: t.verify.idleHint,
+              seal: t.verify.seal,
+              stamp: result?.kind === 'blocked' ? t.verify.stampBlocked : t.verify.stampFake,
+              stampSub: result?.kind === 'blocked' ? t.verify.stampBlockedSub : t.verify.stampFakeSub,
+            }}
+          />
+          <div className="verify__side">
           <form className="verify-form verify-form--big" action={`/${locale}/tekshirish`}>
             <input
               name="s"
@@ -110,7 +137,7 @@ export default async function Verify({ params, searchParams }: Props) {
           </form>
 
           {result?.kind === 'ok' && (
-            <div className="verdict verdict--ok" role="status">
+            <div className="verdict verdict--anim verdict--ok" role="status">
               <div className="verdict__icon">✓</div>
               <div>
                 <h2>{t.verify.okTitle}</h2>
@@ -163,7 +190,7 @@ export default async function Verify({ params, searchParams }: Props) {
           )}
 
           {result?.kind === 'blocked' && (
-            <div className="verdict verdict--bad" role="alert">
+            <div className="verdict verdict--anim verdict--bad" role="alert">
               <div className="verdict__icon">!</div>
               <div>
                 <h2>{t.verify.blockedTitle}</h2>
@@ -176,8 +203,8 @@ export default async function Verify({ params, searchParams }: Props) {
           )}
 
           {result?.kind === 'notfound' && (
-            <div className="verdict verdict--warn" role="alert">
-              <div className="verdict__icon">?</div>
+            <div className="verdict verdict--anim verdict--bad" role="alert">
+              <div className="verdict__icon">✕</div>
               <div>
                 <h2>{t.verify.notFoundTitle}</h2>
                 <p>{t.verify.notFoundText}</p>
@@ -187,6 +214,7 @@ export default async function Verify({ params, searchParams }: Props) {
               </div>
             </div>
           )}
+          </div>
         </div>
       </section>
     </>

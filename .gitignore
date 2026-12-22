@@ -53,3 +53,8 @@ node_modules/
 *.db
 *.db-journal
 /media
+
+# Seriya kodlari fayllari (maxfiy)
+*codes*.xlsx
+*codes*.csv
+*codes*.txt
