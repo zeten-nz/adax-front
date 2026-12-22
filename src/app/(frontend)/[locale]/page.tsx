@@ -1,5 +1,7 @@
 import Link from 'next/link'
-import { Icon } from '@/components/Icon'
+import { Icon, type IconName } from '@/components/Icon'
+import { FormAside, IconCards } from '@/components/Blocks'
+import { Reveal } from '@/components/Reveal'
 import { notFound } from 'next/navigation'
 import { Calculator } from '@/components/Calculator'
 import { CarSelector } from '@/components/CarSelector'
@@ -9,6 +11,8 @@ import { isLocale } from '@/i18n/config'
 import { getDict } from '@/i18n/dict'
 import { getSelectorCars } from '@/lib/data'
 import { getPayloadClient, getSettings, mediaUrl } from '@/lib/payload'
+
+const WHY_ICONS: IconName[] = ['flag', 'package', 'pin', 'shield']
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -34,6 +38,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
+      <Reveal />
       {/* HERO */}
       <section className="hero">
         <div className="container hero__inner">
@@ -123,16 +128,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* NEGA ADAX */}
       <section className="section">
         <div className="container">
-          <h2 className="h2">{t.why.title}</h2>
-          <div className="grid grid--4 why">
-            {t.why.items.map((it, i) => (
-              <div key={it.t} className="why__item">
-                <span className="why__num">0{i + 1}</span>
-                <h3>{it.t}</h3>
-                <p>{it.d}</p>
-              </div>
-            ))}
-          </div>
+          <h2 className="h2" data-reveal>
+            {t.why.title}
+          </h2>
+          <IconCards items={t.why.items.map((it, i) => ({ ...it, icon: WHY_ICONS[i % WHY_ICONS.length] }))} />
         </div>
       </section>
 
@@ -178,11 +177,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* O'RNATISHGA YOZILISH */}
       <section className="section section--alt">
         <div className="container cta-block">
-          <div>
-            <h2 className="h2">{t.form.installTitle}</h2>
-            <p className="section__sub">{t.form.installText}</p>
+          <FormAside
+            title={t.form.installTitle}
+            text={t.form.installText}
+            points={t.extra.installPoints}
+            phone={s.phone}
+            telegram={s.telegram}
+            contactTitle={t.extra.contactDirect}
+          />
+          <div data-reveal>
+            <LeadForm t={t} locale={locale} type="install" fields={['region', 'car']} />
           </div>
-          <LeadForm t={t} locale={locale} type="install" fields={['region', 'car']} />
         </div>
       </section>
     </>

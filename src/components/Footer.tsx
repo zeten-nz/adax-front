@@ -3,9 +3,11 @@ import type { Dict } from '@/i18n/dict'
 import type { Locale } from '@/i18n/config'
 import type { SiteSetting } from '@/payload-types'
 import { telHref } from '@/lib/payload'
+import { Icon } from '@/components/Icon'
 
 export function Footer({ locale, t, s }: { locale: Locale; t: Dict; s: SiteSetting }) {
   const year = new Date().getFullYear()
+  const hasContacts = Boolean(s.phone || s.email || s.address || s.workHours || s.telegram || s.instagram || s.youtube)
   return (
     <footer className="footer">
       <div className="container footer__grid">
@@ -30,6 +32,15 @@ export function Footer({ locale, t, s }: { locale: Locale; t: Dict; s: SiteSetti
         </div>
         <div>
           <h4>{t.nav.contacts}</h4>
+          {!hasContacts && (
+            <>
+              <span className="footer__ask">{t.extra.footerAsk}</span>
+              <Link href={`/${locale}/kontaktlar`} className="footer__cta">
+                {t.extra.footerWrite} <Icon name="arrow" size={16} />
+              </Link>
+              <Link href={`/${locale}/tekshirish`}>{t.nav.verify}</Link>
+            </>
+          )}
           {s.phone && <a href={telHref(s.phone)}>{s.phone}</a>}
           {s.email && <a href={`mailto:${s.email}`}>{s.email}</a>}
           {s.address && <span>{s.address}</span>}

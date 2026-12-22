@@ -53,10 +53,10 @@ export function LeadForm({ t, locale, type, productId, fields = [], defaultCar, 
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden />
 
       {partnerTypes && partnerTypes.length > 0 && (
-        <fieldset className="chips">
+        <fieldset className="ptype">
           <legend>{partnerTypeLabel}</legend>
           {partnerTypes.map((p, i) => (
-            <label key={p.value} className="chip">
+            <label key={p.value} className="ptype__opt">
               <input type="radio" name="partnerType" value={p.value} defaultChecked={i === 0} />
               <span>{p.label}</span>
             </label>

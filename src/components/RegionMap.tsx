@@ -39,14 +39,27 @@ type Labels = {
   legendEmpty: string
 }
 
+export type MapCenter = {
+  id: number
+  region: string
+  name: string
+  city?: string | null
+  address?: string | null
+  phone?: string | null
+  mapUrl?: string | null
+}
+
 type Props = {
   locale: 'uz' | 'ru'
   counts: Record<string, number>
   formId: string
   labels: Labels
+  /** Berilsa (servis sahifasi): viloyat bosilganda shu viloyatdagi servislar ro'yxati chiqadi */
+  centers?: MapCenter[]
+  onMapLabel?: string
 }
 
-export function RegionMap({ locale, counts, formId, labels }: Props) {
+export function RegionMap({ locale, counts, formId, labels, centers, onMapLabel }: Props) {
   const [active, setActive] = useState<string | null>(null)
   const choose = (value: string) => {
     const form = document.getElementById(formId)
@@ -58,6 +71,7 @@ export function RegionMap({ locale, counts, formId, labels }: Props) {
 
   const activeRegion = REGIONS.find((r) => r.value === active)
   const activeCount = active ? (counts[active] ?? 0) : 0
+  const activeCenters = centers && active ? centers.filter((c) => c.region === active) : []
 
   return (
     <div className="rmap">
@@ -126,13 +140,32 @@ export function RegionMap({ locale, counts, formId, labels }: Props) {
                 </p>
               )}
             </div>
-            <button type="button" className="btn btn--primary" onClick={() => choose(activeRegion.value)}>
-              {labels.cta}
-            </button>
+            {!(centers && activeCount) && (
+              <button type="button" className="btn btn--primary" onClick={() => choose(activeRegion.value)}>
+                {labels.cta}
+              </button>
+            )}
           </div>
-        ) : (
-          <p className="rmap__pick">{labels.pick}</p>
+        ) : null}
+        {activeRegion && activeCenters.length > 0 && (
+          <ul className="rmap__list">
+            {activeCenters.map((c) => (
+              <li key={c.id}>
+                <b>{c.name}</b>
+                <span>{[c.city, c.address].filter(Boolean).join(', ')}</span>
+                <span className="rmap__links">
+                  {c.phone && <a href={'tel:' + c.phone.replace(/[^\d+]/g, '')}>{c.phone}</a>}
+                  {c.mapUrl && (
+                    <a href={c.mapUrl} target="_blank" rel="noopener noreferrer">
+                      {onMapLabel} ↗
+                    </a>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
+        {!activeRegion && <p className="rmap__pick">{labels.pick}</p>}
       </div>
     </div>
   )

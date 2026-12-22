@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { IconCards, Steps } from '@/components/Blocks'
+import type { IconName } from '@/components/Icon'
 import { LeadForm } from '@/components/LeadForm'
 import { RegionMap } from '@/components/RegionMap'
 import { Reveal } from '@/components/Reveal'
@@ -19,17 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: t.partners.title, description: t.partners.subtitle }
 }
 
-// Afzalliklar ikonkalari (tartib dict'dagi benefits bilan bir xil)
-const ICONS = [
-  // narx yorlig'i
-  <path key="a" d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Zm5-5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z" />,
-  // yuk mashinasi
-  <path key="b" d="M2 6h11v9H2zM13 9h4l3 3v3h-7zM6 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm11 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" />,
-  // kalit
-  <path key="c" d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.5-.5-.5-2.5 2.5-2.5Z" />,
-  // karnay
-  <path key="d" d="M3 10v4h3l7 4V6L6 10H3Zm13-1.5a4 4 0 0 1 0 7M18.5 6a7.5 7.5 0 0 1 0 12" />,
-]
+const PERK_ICONS: IconName[] = ['tag', 'truck', 'wrench', 'megaphone']
 
 export default async function Partners({ params }: Props) {
   const { locale } = await params
@@ -67,19 +59,7 @@ export default async function Partners({ params }: Props) {
           <h2 className="h2" data-reveal>
             {p.benefitsTitle}
           </h2>
-          <div className="grid grid--4 perks">
-            {p.benefits.map((b, i) => (
-              <div key={b.t} className="perk" data-reveal style={{ ['--d' as string]: `${i * 90}ms` }}>
-                <span className="perk__icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    {ICONS[i % ICONS.length]}
-                  </svg>
-                </span>
-                <h3>{b.t}</h3>
-                <p>{b.d}</p>
-              </div>
-            ))}
-          </div>
+          <IconCards variant="dark" items={p.benefits.map((b, i) => ({ ...b, icon: PERK_ICONS[i % PERK_ICONS.length] }))} />
         </div>
       </section>
 
@@ -89,15 +69,7 @@ export default async function Partners({ params }: Props) {
           <h2 className="h2" data-reveal>
             {p.stepsTitle}
           </h2>
-          <ol className="steps" data-reveal>
-            {p.steps.map((s, i) => (
-              <li key={s.t} className="step" style={{ ['--d' as string]: `${200 + i * 220}ms` }}>
-                <span className="step__dot">{i + 1}</span>
-                <h3>{s.t}</h3>
-                <p>{s.d}</p>
-              </li>
-            ))}
-          </ol>
+          <Steps items={p.steps} />
         </div>
       </section>
 

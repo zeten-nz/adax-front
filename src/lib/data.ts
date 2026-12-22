@@ -38,3 +38,27 @@ export async function getSelectorCars(locale: Locale): Promise<SelectorCar[]> {
       })),
   }))
 }
+
+/** Har kategoriya uchun bitta namuna rasm (kategoriya rasmi yoki birinchi mahsulot rasmi) */
+export async function getCategoryCards(locale: Locale) {
+  const payload = await getPayloadClient()
+  const cats = await payload.find({ collection: 'categories', locale, depth: 1, limit: 20, sort: 'order' })
+  return Promise.all(
+    cats.docs.map(async (c) => {
+      let image = mediaUrl(typeof c.image === 'object' ? c.image : null, 'large')
+      if (!image) {
+        const p = await payload.find({
+          collection: 'products',
+          locale,
+          depth: 1,
+          limit: 1,
+          sort: 'order',
+          where: { and: [{ published: { equals: true } }, { category: { equals: c.id } }] },
+        })
+        const first = p.docs[0]?.images?.[0]
+        image = mediaUrl(typeof first === 'object' ? first : null, 'large')
+      }
+      return { id: c.id, slug: c.slug ?? '', title: c.title, description: c.description ?? '', image }
+    }),
+  )
+}
