@@ -3456,3 +3456,168 @@ a.ccard:hover {
     transition: none;
   }
 }
+
+/* Rasm balandligi foizda hisoblanmay qolgan edi (planshetda rasm matn ustiga chiqardi) */
+.kitmap__img img {
+  width: auto;
+  height: auto;
+  max-width: 78%;
+  max-height: 176px;
+}
+
+.line-card__img img {
+  width: auto;
+  height: auto;
+  max-width: 78%;
+  max-height: 78%;
+}
+
+/* Planshet: komplekt qismlari gorizontal kartalar */
+@media (min-width: 561px) and (max-width: 900px) {
+  .kitmap {
+    gap: 16px;
+  }
+
+  .kitmap__part {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: auto 1fr auto;
+    column-gap: 4px;
+    padding: 0;
+  }
+
+  .kitmap__img {
+    grid-row: 1 / 4;
+    height: 100%;
+    min-height: 170px;
+  }
+
+  .kitmap__img img {
+    max-height: 140px;
+  }
+
+  .kitmap__badge {
+    left: auto;
+    right: -22px;
+    bottom: auto;
+    top: 18px;
+  }
+
+  .kitmap__part > b {
+    margin-top: 22px;
+    padding-left: 34px;
+  }
+
+  .kitmap__part > span:not(.kitmap__img) {
+    padding-left: 34px;
+  }
+
+  .kitmap__more {
+    padding-bottom: 20px;
+  }
+}
+
+/* Planshet: mahsulotlar va yo'nalishlar 3 ustun */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .grid--products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .grid--products .pcard__body {
+    padding: 14px 16px 16px;
+  }
+
+  .grid--products .pcard__title {
+    font-size: 16px;
+  }
+
+  .lines {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .line-card__body {
+    padding: 16px;
+  }
+
+  .line-card__body b {
+    font-size: 17px;
+  }
+}
+
+/* ---------- Xarita yozuvlari: o'qilishi oson ---------- */
+.rmap {
+  container-type: inline-size;
+}
+
+.rmap__cell text {
+  font-size: 15px;
+  stroke-width: 4px;
+}
+
+.rmap__cell text.is-small {
+  font-size: 11px;
+  stroke-width: 3px;
+}
+
+.rmap__chips {
+  display: none;
+}
+
+@container (max-width: 560px) {
+  /* Tor ekranda xaritadagi yozuvlar o'rniga pastdagi tugmalar */
+  .rmap__cell text {
+    display: none;
+  }
+
+  .rmap__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .rmap__legend {
+    margin-top: 8px;
+  }
+}
+
+.rmap__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  font: 600 14px var(--font-body), sans-serif;
+  color: var(--navy);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.rmap__chip span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.rmap__chip.is-has {
+  border-color: #fbd9c7;
+  background: var(--orange-50);
+}
+
+.rmap__chip.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}

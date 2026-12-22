@@ -122,6 +122,25 @@ export function RegionMap({ locale, counts, formId, labels, centers, onMapLabel 
         </span>
       </div>
 
+      {/* Telefonda xaritadagi yozuvlar juda mayda: viloyatlar tugmalar ro'yxati sifatida ham chiqadi */}
+      <div className="rmap__chips" role="group" aria-label={labels.pick}>
+        {REGIONS.map((r) => {
+          const n = counts[r.value] ?? 0
+          return (
+            <button
+              key={r.value}
+              type="button"
+              className={`rmap__chip ${n ? 'is-has' : ''} ${active === r.value ? 'is-active' : ''}`}
+              aria-pressed={active === r.value}
+              onClick={() => setActive(r.value)}
+            >
+              {SHORT[r.value]?.[locale] ?? r[locale]}
+              {n > 0 && <span>{n}</span>}
+            </button>
+          )
+        })}
+      </div>
+
       <div className="rmap__info" aria-live="polite">
         {activeRegion ? (
           <div key={activeRegion.value} className="rmap__card">
