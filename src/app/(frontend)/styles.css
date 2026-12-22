@@ -3662,3 +3662,77 @@ a.ccard:hover {
   overflow-wrap: break-word;
   hyphens: auto;
 }
+
+/* ---------- Oxirgi qatorda yolg'iz qolgan mahsulot: butun qatorni egallaydi ---------- */
+/* Kompyuterda doim 4 ustun: shunda yolg'iz kartani CSS'da aniqlash mumkin */
+@media (min-width: 901px) {
+  .grid--products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .grid--products > .pcard:nth-child(4n + 1):last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .grid--products:not(:has(> :nth-child(4):last-child)) > .pcard:nth-child(3n + 1):last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid--products > .pcard:nth-child(2n + 1):last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+}
+
+/* Keng karta ichi: rasm chapda (bitta ustun kengligida), matn o'ngda */
+
+@media (min-width: 901px) {
+  .grid--products > .pcard:nth-child(4n + 1):last-child .pcard__img {
+    width: calc((100% - 60px) / 4);
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+    flex: none;
+  }
+
+  .grid--products > .pcard:nth-child(4n + 1):last-child .pcard__body {
+    justify-content: center;
+    padding: 28px 32px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .grid--products:not(:has(> :nth-child(4):last-child)) > .pcard:nth-child(3n + 1):last-child .pcard__img {
+    width: calc((100% - 32px) / 3);
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+    flex: none;
+  }
+
+  .grid--products:not(:has(> :nth-child(4):last-child)) > .pcard:nth-child(3n + 1):last-child .pcard__body {
+    justify-content: center;
+    padding: 20px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid--products > .pcard:nth-child(2n + 1):last-child .pcard__img {
+    width: calc((100% - 12px) / 2);
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+    flex: none;
+  }
+
+  .grid--products > .pcard:nth-child(2n + 1):last-child .pcard__body {
+    justify-content: center;
+  }
+
+  .grid--products > .pcard:nth-child(2n + 1):last-child .pcard__summary {
+    display: -webkit-box;
+  }
+}
