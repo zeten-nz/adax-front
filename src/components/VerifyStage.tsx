@@ -2,18 +2,18 @@
  * Tekshirish sahnasi: mahsulotning "soyasi" turadi.
  *  - idle:    soya sekin suzadi, skaner chizig'i aylanadi
  *  - ok:      skaner o'tadi, mahsulot pastdan yuqoriga rangga kiradi, yashil muhr tushadi
- *  - fake:    skaner o'tadi, soya qizaradi va silkinadi, qizil "QALBAKI" pechat uriladi
- *  - blocked: xuddi fake, lekin "BLOKLANGAN" pechat
+ *  - notfound: skaner o'tadi, soya "yo'q" deb bosh chayqaydi, sariq "TOPILMADI" pechat (xato terilgan bo'lishi mumkin)
+ *  - blocked:  soya qizaradi va silkinadi, qizil "BLOKLANGAN" pechat
  * Hammasi CSS animatsiya (JS kerak emas). prefers-reduced-motion'da animatsiyasiz yakuniy holat.
  */
-type Kind = 'idle' | 'ok' | 'fake' | 'blocked'
+type Kind = 'idle' | 'ok' | 'notfound' | 'blocked'
 
 type Props = {
   kind: Kind
   image: string
   alt: string
   flat?: boolean
-  labels: { idleHint: string; seal: string; stamp?: string; stampSub?: string }
+  labels: { idleHint: string; idleHintHidden?: boolean; seal: string; stamp?: string; stampSub?: string }
 }
 
 const SPARKS = Array.from({ length: 10 }, (_, i) => i)
@@ -31,7 +31,7 @@ export function VerifyStage({ kind, image, alt, flat, labels }: Props) {
       </div>
       <div className="vstage__floor" />
 
-      {kind === 'idle' && <p className="vstage__hint">{labels.idleHint}</p>}
+      {kind === 'idle' && !labels.idleHintHidden && <p className="vstage__hint">{labels.idleHint}</p>}
 
       {kind === 'ok' && (
         <>
@@ -60,7 +60,7 @@ export function VerifyStage({ kind, image, alt, flat, labels }: Props) {
         </>
       )}
 
-      {(kind === 'fake' || kind === 'blocked') && (
+      {(kind === 'notfound' || kind === 'blocked') && (
         <>
           <div className="vstamp__wave" />
           <div className="vstamp">
@@ -83,7 +83,7 @@ export function VerifyStage({ kind, image, alt, flat, labels }: Props) {
                   {labels.stamp}
                 </text>
                 <text x="180" y="132" className="vstamp__sub">
-                  ✕ {labels.stampSub} ✕
+                  {kind === 'blocked' ? '✕' : '?'} {labels.stampSub} {kind === 'blocked' ? '✕' : '?'}
                 </text>
               </g>
             </svg>

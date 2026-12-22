@@ -29,6 +29,10 @@ export default async function SelectorPage({ params }: Props) {
       </section>
       <section className="section">
         <div className="container">
+          <div className="info-note" role="note">
+            <b>{t.selector.mpiTitle}</b>
+            <p>{t.selector.mpiText}</p>
+          </div>
           <CarSelector cars={cars} t={t} locale={locale} />
         </div>
       </section>

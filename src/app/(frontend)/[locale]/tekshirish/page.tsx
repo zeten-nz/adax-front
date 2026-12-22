@@ -41,9 +41,15 @@ export default async function Verify({ params, searchParams }: Props) {
     | { kind: 'ok'; product: string; productSlug?: string | null; produced?: string; months?: number; until?: Date; image?: string | null; flat?: boolean }
     | { kind: 'blocked' }
     | { kind: 'notfound' }
+    | { kind: 'invalid' }
     | null = null
 
-  if (serial) {
+  // Kod formati: kamida 8 belgi, harf va raqam aralash. Bunday bo'lmasa bazaga murojaat qilmaymiz.
+  const validFormat = /^(?=.*\d)(?=.*[A-Z])[A-Z0-9-]{8,64}$/.test(serial)
+
+  if (serial && !validFormat) {
+    result = { kind: 'invalid' }
+  } else if (serial) {
     const payload = await getPayloadClient()
     const found = await payload.find({
       collection: 'serials',
@@ -111,7 +117,7 @@ export default async function Verify({ params, searchParams }: Props) {
         <div className="container verify verify--stage">
           <VerifyStage
             kind={
-              !result ? 'idle' : result.kind === 'ok' ? 'ok' : result.kind === 'blocked' ? 'blocked' : 'fake'
+              !result || result.kind === 'invalid' ? 'idle' : result.kind
             }
             image={result?.kind === 'ok' && result.image ? result.image : DEFAULT_CUTOUT}
             flat={result?.kind === 'ok' && result.flat}
@@ -119,8 +125,9 @@ export default async function Verify({ params, searchParams }: Props) {
             labels={{
               idleHint: t.verify.idleHint,
               seal: t.verify.seal,
-              stamp: result?.kind === 'blocked' ? t.verify.stampBlocked : t.verify.stampFake,
-              stampSub: result?.kind === 'blocked' ? t.verify.stampBlockedSub : t.verify.stampFakeSub,
+              idleHintHidden: result?.kind === 'invalid',
+              stamp: result?.kind === 'blocked' ? t.verify.stampBlocked : t.verify.stampNotFound,
+              stampSub: result?.kind === 'blocked' ? t.verify.stampBlockedSub : t.verify.stampNotFoundSub,
             }}
           />
           <div className="verify__side">
@@ -130,7 +137,7 @@ export default async function Verify({ params, searchParams }: Props) {
               defaultValue={serial}
               placeholder={t.verify.placeholder}
               required
-              autoFocus={!serial}
+              autoFocus={!result || result.kind === 'notfound' || result.kind === 'invalid'}
               aria-label={t.verify.placeholder}
             />
             <button className="btn btn--primary">{t.verify.button}</button>
@@ -203,14 +210,24 @@ export default async function Verify({ params, searchParams }: Props) {
           )}
 
           {result?.kind === 'notfound' && (
-            <div className="verdict verdict--anim verdict--bad" role="alert">
-              <div className="verdict__icon">✕</div>
+            <div className="verdict verdict--anim verdict--warn" role="alert">
+              <div className="verdict__icon">?</div>
               <div>
                 <h2>{t.verify.notFoundTitle}</h2>
                 <p>{t.verify.notFoundText}</p>
                 <Link href={`/${locale}/kontaktlar`} className="btn btn--primary">
                   {t.verify.report}
                 </Link>
+              </div>
+            </div>
+          )}
+
+          {result?.kind === 'invalid' && (
+            <div className="verdict verdict--warn verdict--quick" role="alert">
+              <div className="verdict__icon">!</div>
+              <div>
+                <h2>{t.verify.invalidTitle}</h2>
+                <p>{t.verify.invalidText}</p>
               </div>
             </div>
           )}

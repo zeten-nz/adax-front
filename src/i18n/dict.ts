@@ -13,10 +13,10 @@ const uz = {
   },
   slogan: 'Harakatga kuch, kelajakka ishonch',
   hero: {
-    eyebrow: "O'zbekistonda ishlab chiqarilgan GBO uskunalari",
-    title: 'Mahalliy brend. Jahon darajasidagi sifat.',
+    eyebrow: "O'zbekistonning milliy GBO brendi",
+    title: 'Milliy brend. Jahon darajasidagi sifat.',
     subtitle:
-      "Metan va propan uchun elektron boshqaruv bloklari, reduktorlar va forsunkalar. Ehtiyot qismlar doim omborda, kafolat to'g'ridan-to'g'ri ishlab chiqaruvchidan.",
+      "Metan va propan uchun elektron boshqaruv bloklari, reduktorlar va forsunkalar. Ehtiyot qismlar doim omborda, kafolat to'g'ridan-to'g'ri ADAX'dan.",
     ctaProducts: "Mahsulotlarni ko'rish",
     ctaPartner: "Diler bo'lish",
   },
@@ -31,10 +31,10 @@ const uz = {
   why: {
     title: 'Nega ADAX?',
     items: [
-      { t: "O'zimizda ishlab chiqariladi", d: "Importni kutish yo'q, bojxona xarajati yo'q: narx adolatli." },
+      { t: "O'zbekistonning milliy brendi", d: "Brend, xizmat va javobgarlik shu yerda: savolingizga tez javob, adolatli narx." },
       { t: 'Ehtiyot qism doim bor', d: "Har bir detal omborda. Mashinangiz servisda kutib qolmaydi." },
       { t: 'Mahalliy sharoitga moslashgan', d: "O'zbekiston yo'llari, iqlimi va eng ko'p tarqalgan mashinalar uchun sozlangan." },
-      { t: "Ishlab chiqaruvchi kafolati", d: "Kafolat va texnik yordam to'g'ridan-to'g'ri zavoddan, seriya raqami orqali." },
+      { t: 'Brend kafolati', d: "Kafolat va texnik yordam to'g'ridan-to'g'ri ADAX'dan, seriya raqami orqali." },
     ],
   },
   products: {
@@ -73,6 +73,9 @@ const uz = {
     noData: "Hozircha bazada mashinalar yo'q. Savolingizni yozib qoldiring: mutaxassis yordam beradi.",
     notFound: "Mashinangiz ro'yxatda yo'qmi? Ariza qoldiring: mutaxassis mos komplektni tanlab beradi.",
     install: "O'rnatishga yozilish",
+    mpiTitle: 'Hozircha faqat MPI dvigatellar uchun',
+    mpiText:
+      "ADAX komplektlari taqsimlangan injektsiyali (MPI) dvigatellarga mo'ljallangan. To'g'ridan-to'g'ri injektsiyali (GDI, TSI, FSI) va karbyuratorli dvigatellar uchun komplekt hozircha yo'q.",
   },
   calc: {
     title: 'Qancha tejaysiz?',
@@ -95,7 +98,7 @@ const uz = {
     placeholder: 'Seriya raqami (stiker yoki QR ostida)',
     button: 'Tekshirish',
     okTitle: 'Asl ADAX mahsuloti',
-    okText: "Bu seriya raqami ishlab chiqaruvchi bazasida ro'yxatdan o'tgan.",
+    okText: "Bu seriya raqami ADAX bazasida ro'yxatdan o'tgan.",
     product: 'Mahsulot',
     produced: 'Ishlab chiqarilgan',
     warranty: 'Kafolat',
@@ -108,13 +111,15 @@ const uz = {
       "Bu seriya raqami bo'yicha muammo qayd etilgan. Iltimos, sotuvchidan hujjat so'rang va biz bilan bog'laning.",
     notFoundTitle: 'Seriya raqami topilmadi',
     notFoundText:
-      "Raqamni to'g'ri kiritganingizni tekshiring. Topilmasa, mahsulot qalbaki bo'lishi mumkin: bizga xabar bering.",
+      "Harf va raqamlarni qayta tekshiring (masalan, 0 va O, 1 va I adashib ketadi). Yana topilmasa, bizga xabar bering: mahsulotni birga tekshirib beramiz.",
+    invalidTitle: "Kod formati noto'g'ri",
+    invalidText: "Seriya raqami kamida 8 belgidan iborat, harf va raqamlar aralash. Stikerdagi kodni to'liq kiriting yoki QR kodni skanerlang.",
     report: 'Xabar berish',
     idleHint: 'Kodni kiriting: asl mahsulot jonlanadi',
     scanning: 'Tekshirilmoqda…',
     seal: 'ASL MAHSULOT · ADAX · ORIGINAL · ',
-    stampFake: 'QALBAKI',
-    stampFakeSub: 'FAKE',
+    stampNotFound: 'TOPILMADI',
+    stampNotFoundSub: 'NOT FOUND',
     stampBlocked: 'BLOKLANGAN',
     stampBlockedSub: 'BLOCKED',
     again: 'Boshqa kodni tekshirish',
@@ -125,7 +130,7 @@ const uz = {
       "GBO o'rnatish servislari, ehtiyot qism do'konlari va ulgurji xaridorlar uchun.",
     benefits: [
       { t: 'Ulgurji narxlar', d: "Hajmga qarab bosqichli chegirmalar." },
-      { t: 'Doimiy ta\'minot', d: "Mahalliy ishlab chiqarish: buyurtmalar tez yetkaziladi." },
+      { t: 'Doimiy ta\'minot', d: "Ombor O'zbekistonda: buyurtmalar tez yetkaziladi." },
       { t: 'Texnik yordam', d: "Sozlash dasturi, sxemalar va mutaxassis maslahati." },
       { t: 'Marketing yordami', d: "Saytda \"O'rnatish joylari\" ro'yxatiga qo'shilasiz." },
     ],
@@ -143,10 +148,10 @@ const uz = {
   },
   about: {
     title: 'Biz haqimizda',
-    production: 'Ishlab chiqarish',
+    production: 'Sifat nazorati',
     certificates: 'Sertifikatlar',
     defaultText:
-      "ADAX: gaz-ballon uskunalarining mahalliy brendi. Biz metan va propan tizimlari uchun elektron boshqaruv bloklari, reduktorlar va forsunkalarni O'zbekistonda ishlab chiqaramiz.",
+      "ADAX: O'zbekistonning milliy gaz-ballon uskunalari brendi. Biz metan va propan tizimlari uchun elektron boshqaruv bloklari, reduktorlar va forsunkalarni taklif qilamiz.",
   },
   contacts: {
     title: 'Kontaktlar',
@@ -174,7 +179,7 @@ const uz = {
   },
   footer: {
     rights: 'Barcha huquqlar himoyalangan.',
-    made: "O'zbekistonda ishlab chiqarilgan",
+    made: "O'zbekistonning milliy brendi",
   },
   notFound: 'Sahifa topilmadi',
   toHome: 'Bosh sahifaga',
@@ -195,10 +200,10 @@ const ru: Dict = {
   },
   slogan: 'Сила в движении, уверенность в будущем',
   hero: {
-    eyebrow: 'ГБО-оборудование, произведённое в Узбекистане',
-    title: 'Местный бренд. Качество мирового уровня.',
+    eyebrow: 'Национальный ГБО-бренд Узбекистана',
+    title: 'Национальный бренд. Качество мирового уровня.',
     subtitle:
-      'Электронные блоки управления, редукторы и форсунки для метана и пропана. Запчасти всегда в наличии, гарантия напрямую от производителя.',
+      'Электронные блоки управления, редукторы и форсунки для метана и пропана. Запчасти всегда в наличии, гарантия напрямую от ADAX.',
     ctaProducts: 'Смотреть продукцию',
     ctaPartner: 'Стать дилером',
   },
@@ -213,10 +218,10 @@ const ru: Dict = {
   why: {
     title: 'Почему ADAX?',
     items: [
-      { t: 'Производство у нас', d: 'Без ожидания импорта и таможенных расходов: честная цена.' },
+      { t: 'Национальный бренд Узбекистана', d: 'Бренд, сервис и ответственность здесь: быстрые ответы и честная цена.' },
       { t: 'Запчасти всегда в наличии', d: 'Каждая деталь на складе. Машина не простаивает в сервисе.' },
       { t: 'Адаптировано к местным условиям', d: 'Настроено под дороги, климат и самые популярные автомобили Узбекистана.' },
-      { t: 'Гарантия производителя', d: 'Гарантия и техподдержка напрямую с завода, по серийному номеру.' },
+      { t: 'Гарантия бренда', d: 'Гарантия и техподдержка напрямую от ADAX, по серийному номеру.' },
     ],
   },
   products: {
@@ -255,6 +260,9 @@ const ru: Dict = {
     noData: 'База автомобилей пока пуста. Оставьте вопрос: специалист поможет.',
     notFound: 'Вашей машины нет в списке? Оставьте заявку: специалист подберёт комплект.',
     install: 'Записаться на установку',
+    mpiTitle: 'Пока только для двигателей MPI',
+    mpiText:
+      'Комплекты ADAX рассчитаны на двигатели с распределённым впрыском (MPI). Для двигателей с непосредственным впрыском (GDI, TSI, FSI) и карбюраторных комплектов пока нет.',
   },
   calc: {
     title: 'Сколько вы сэкономите?',
@@ -276,7 +284,7 @@ const ru: Dict = {
     placeholder: 'Серийный номер (под наклейкой или QR)',
     button: 'Проверить',
     okTitle: 'Оригинальная продукция ADAX',
-    okText: 'Этот серийный номер зарегистрирован в базе производителя.',
+    okText: 'Этот серийный номер зарегистрирован в базе ADAX.',
     product: 'Изделие',
     produced: 'Дата производства',
     warranty: 'Гарантия',
@@ -289,13 +297,15 @@ const ru: Dict = {
       'По этому серийному номеру зафиксирована проблема. Запросите документы у продавца и свяжитесь с нами.',
     notFoundTitle: 'Серийный номер не найден',
     notFoundText:
-      'Проверьте правильность ввода. Если номер не найден, изделие может быть подделкой: сообщите нам.',
+      'Проверьте буквы и цифры (например, 0 и O, 1 и I легко перепутать). Если номер снова не найден, сообщите нам: проверим изделие вместе.',
+    invalidTitle: 'Неверный формат кода',
+    invalidText: 'Серийный номер содержит не менее 8 символов, буквы и цифры. Введите код с наклейки полностью или отсканируйте QR-код.',
     report: 'Сообщить',
     idleHint: 'Введите код: оригинал оживёт',
     scanning: 'Проверяем…',
     seal: 'ОРИГИНАЛ · ADAX · ORIGINAL · ',
-    stampFake: 'ПОДДЕЛКА',
-    stampFakeSub: 'FAKE',
+    stampNotFound: 'НЕ НАЙДЕН',
+    stampNotFoundSub: 'NOT FOUND',
     stampBlocked: 'ЗАБЛОКИРОВАН',
     stampBlockedSub: 'BLOCKED',
     again: 'Проверить другой код',
@@ -305,7 +315,7 @@ const ru: Dict = {
     subtitle: 'Для сервисов установки ГБО, магазинов запчастей и оптовых покупателей.',
     benefits: [
       { t: 'Оптовые цены', d: 'Ступенчатые скидки в зависимости от объёма.' },
-      { t: 'Стабильные поставки', d: 'Местное производство: заказы доставляются быстро.' },
+      { t: 'Стабильные поставки', d: 'Склад в Узбекистане: заказы доставляются быстро.' },
       { t: 'Техподдержка', d: 'Программа настройки, схемы и консультации специалиста.' },
       { t: 'Маркетинговая поддержка', d: 'Вы попадаете в список «Где установить» на сайте.' },
     ],
@@ -322,10 +332,10 @@ const ru: Dict = {
   },
   about: {
     title: 'О нас',
-    production: 'Производство',
+    production: 'Контроль качества',
     certificates: 'Сертификаты',
     defaultText:
-      'ADAX: местный бренд газобаллонного оборудования. Мы производим в Узбекистане электронные блоки управления, редукторы и форсунки для систем на метане и пропане.',
+      'ADAX: национальный бренд газобаллонного оборудования Узбекистана. Мы предлагаем электронные блоки управления, редукторы и форсунки для систем на метане и пропане.',
   },
   contacts: {
     title: 'Контакты',
@@ -353,7 +363,7 @@ const ru: Dict = {
   },
   footer: {
     rights: 'Все права защищены.',
-    made: 'Произведено в Узбекистане',
+    made: 'Национальный бренд Узбекистана',
   },
   notFound: 'Страница не найдена',
   toHome: 'На главную',

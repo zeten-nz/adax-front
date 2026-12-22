@@ -66,13 +66,13 @@ export const SiteSettings: GlobalConfig = {
           label: 'Biz haqimizda',
           fields: [
             { name: 'aboutText', type: 'textarea', label: 'Kompaniya haqida matn', localized: true },
-            { name: 'productionText', type: 'textarea', label: 'Ishlab chiqarish haqida matn', localized: true },
+            { name: 'productionText', type: 'textarea', label: 'Sifat nazorati haqida matn', localized: true },
             {
               name: 'productionImages',
               type: 'upload',
               relationTo: 'media',
               hasMany: true,
-              label: 'Ishlab chiqarish rasmlari (sex, sifat nazorati)',
+              label: 'Sifat nazorati rasmlari',
             },
             {
               name: 'certificates',
