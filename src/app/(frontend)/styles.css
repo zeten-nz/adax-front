@@ -3520,7 +3520,7 @@ a.ccard:hover {
 /* Planshet: mahsulotlar va yo'nalishlar 3 ustun */
 @media (min-width: 641px) and (max-width: 1024px) {
   .grid--products {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--pcols, 3), minmax(0, 1fr));
     gap: 16px;
   }
 
@@ -3631,4 +3631,34 @@ a.ccard:hover {
   background: var(--navy);
   border-color: var(--navy);
   color: #fff;
+}
+
+/* Planshet: oxirgi qatorda bitta karta yolg'iz qolmasin */
+@media (min-width: 641px) and (max-width: 900px) {
+  /* Bosh sahifadagi 4 ta mahsulot: 2 x 2 */
+  .grid--products:has(> :nth-child(4):last-child) {
+    --pcols: 2;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1024px) {
+  .grid--products {
+    --pcols: 4;
+  }
+}
+
+/* 4 ta ikonkali karta: planshetda 2 x 2 */
+@media (min-width: 561px) and (max-width: 1100px) {
+  .grid--4.perks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Uzun so'zlar kartadan chiqib ketmasin */
+.perk h3,
+.pcard__title,
+.line-card__body b,
+.kitmap__part > b {
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
