@@ -2,56 +2,31 @@
 
 import { useState } from 'react'
 import { REGIONS } from '@/lib/regions'
+import { UZ_MAP, UZ_MAP_VIEWBOX } from '@/lib/uzMap'
 
 /**
- * O'zbekiston viloyatlarining olti burchakli (hex) sxematik xaritasi.
- * Har viloyat bitta katak, joylashuvi taxminan geografik (g'arb → sharq).
- * Hamkori bor viloyat to'q sariq, bo'shi oq. Bosilganda pastda ma'lumot va
+ * O'zbekiston viloyatlari xaritasi (haqiqiy chegaralar: geoBoundaries / OpenStreetMap).
+ * Hamkori bor viloyat to'q sariq, bo'shi och rangda. Bosilganda pastda ma'lumot va
  * "Shu viloyatdan ariza" tugmasi chiqadi: u formadagi viloyatni tanlab, formaga olib boradi.
  */
 
-// [ustun, qator]; toq qatorlar yarim katak o'ngga suriladi
-const LAYOUT: Record<string, [number, number]> = {
-  qoraqalpogiston: [0, 0],
-  navoiy: [1, 0],
-  jizzax: [2, 0],
-  'toshkent-v': [3, 0],
-  namangan: [4, 0],
-  xorazm: [0, 1],
-  buxoro: [1, 1],
-  sirdaryo: [2, 1],
-  'toshkent-sh': [3, 1],
-  andijon: [4, 1],
-  samarqand: [2, 2],
-  fargona: [4, 2],
-  qashqadaryo: [1, 3],
-  surxondaryo: [2, 4],
+// Yozuv joyini qo'lda to'g'rilash (kichik viloyatlar bir-biriga yopishmasin)
+const LABEL_POS: Record<string, [number, number]> = {
+  'toshkent-v': [648, 236],
+  'toshkent-sh': [594, 262],
+  namangan: [702, 276],
+  andijon: [766, 300],
+  fargona: [716, 330],
+  sirdaryo: [585, 322],
+  jizzax: [530, 312],
 }
 
-// Katak ichida sig'ishi uchun qisqa nomlar
+// Kichik viloyatlar uchun qisqa nom
 const SHORT: Record<string, { uz: string; ru: string }> = {
-  qoraqalpogiston: { uz: "Qoraqalpog'iston", ru: 'Каракалпакстан' },
   'toshkent-v': { uz: 'Toshkent v.', ru: 'Ташкент. обл.' },
-  'toshkent-sh': { uz: 'Toshkent sh.', ru: 'г. Ташкент' },
+  'toshkent-sh': { uz: 'Toshkent', ru: 'Ташкент' },
 }
-
-const S = 50 // katak radiusi
-const W = Math.sqrt(3) * S
-const PAD = 8
-
-function center(col: number, row: number): [number, number] {
-  const x = PAD + W / 2 + col * W + (row % 2 ? W / 2 : 0)
-  const y = PAD + S + row * S * 1.5
-  return [x, y]
-}
-
-function hexPath(cx: number, cy: number, r: number) {
-  const pts = Array.from({ length: 6 }, (_, i) => {
-    const a = (Math.PI / 180) * (60 * i - 90)
-    return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`
-  })
-  return `M${pts.join('L')}Z`
-}
+const SMALL = new Set(['toshkent-sh', 'namangan', 'andijon', 'fargona', 'sirdaryo'])
 
 type Labels = {
   has: string
@@ -73,9 +48,6 @@ type Props = {
 
 export function RegionMap({ locale, counts, formId, labels }: Props) {
   const [active, setActive] = useState<string | null>(null)
-  const width = PAD * 2 + W * 5.5
-  const height = PAD * 2 + S * 2 + S * 1.5 * 4
-
   const choose = (value: string) => {
     const form = document.getElementById(formId)
     const select = form?.querySelector<HTMLSelectElement>('select[name="region"]')
@@ -89,13 +61,15 @@ export function RegionMap({ locale, counts, formId, labels }: Props) {
 
   return (
     <div className="rmap">
-      <svg className="rmap__svg" viewBox={`0 0 ${width.toFixed(0)} ${height.toFixed(0)}`} role="group">
-        {REGIONS.map((r, i) => {
-          const pos = LAYOUT[r.value]
-          if (!pos) return null
-          const [cx, cy] = center(pos[0], pos[1])
+      <svg className="rmap__svg" viewBox={UZ_MAP_VIEWBOX} role="group">
+        {/* Toshkent shahri oxirida chiziladi: viloyat ustida ko'rinsin */}
+        {[...UZ_MAP].sort((x, y) => Number(x.value === 'toshkent-sh') - Number(y.value === 'toshkent-sh')).map((m, i) => {
+          const r = REGIONS.find((x) => x.value === m.value)
+          if (!r) return null
           const n = counts[r.value] ?? 0
           const name = SHORT[r.value]?.[locale] ?? r[locale]
+          const [lx, ly] = LABEL_POS[r.value] ?? [m.cx, m.cy]
+          const select = () => setActive(r.value)
           return (
             <g
               key={r.value}
@@ -105,27 +79,25 @@ export function RegionMap({ locale, counts, formId, labels }: Props) {
               role="button"
               aria-pressed={active === r.value}
               aria-label={`${r[locale]}: ${n ? `${n} ${labels.has}` : labels.legendEmpty}`}
-              onClick={() => setActive(r.value)}
+              onClick={select}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault()
-                  setActive(r.value)
+                  select()
                 }
               }}
             >
-              <path d={hexPath(cx, cy, S - 3)} />
-              <text x={cx} y={n ? cy - 4 : cy + 4} className={name.length > 12 ? 'is-long' : ''}>
+              <path d={m.d} />
+              {r.value === 'toshkent-sh' && <circle className="rmap__city" cx={m.cx} cy={m.cy} r={6} />}
+              <text x={lx} y={ly} className={SMALL.has(r.value) ? 'is-small' : ''}>
                 {name}
+                {n > 0 && <tspan className="rmap__num"> {n}</tspan>}
               </text>
-              {n > 0 && (
-                <text x={cx} y={cy + 16} className="rmap__num">
-                  {n}
-                </text>
-              )}
             </g>
           )
         })}
       </svg>
+      <p className="rmap__credit">© OpenStreetMap · geoBoundaries</p>
 
       <div className="rmap__legend">
         <span>
